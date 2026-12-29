@@ -1,0 +1,99 @@
+.artist-record {
+  display: flex;
+  flex-direction: column;
+  padding: .85rem;
+  border: 1px solid var(--border);
+
+  .record-header {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    .title {
+      display: flex;
+      align-items: center;
+      gap: .5rem;
+
+      h3 {
+        margin: 0rem;
+        font-size: 1rem;
+        font-weight: 400;
+        line-height: 1;
+      }
+    }
+  }
+
+  .record-body {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    column-gap: 3rem;
+    row-gap: .75rem;
+    margin-top: 1rem;
+
+    .song {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background-color: #242531;
+
+      h4 {
+        margin: 0rem;
+        font-weight: 500;
+        font-size: .75rem;
+        padding: .25rem .5rem;
+      }
+
+      button {
+        height: 100%;
+        border-radius: 0px;
+        border: none;
+        padding: 0rem .5rem;
+        background-color: var(--bg);
+        color: var(--text)
+      }
+
+      &.active {
+        background-color: #3c3e54;
+        
+        h4 {
+          color: var(--text-h);
+        }
+
+        button {
+          background-color: #282a43;
+          color: var(--text-h);
+        }
+      }
+    }
+  }
+  
+
+  &.active {
+    background-color: #1b1c24;
+    /* offset-x | offset-y | blur-radius | spread-radius | color */
+    box-shadow: 
+      0 0 0px 0px #3c3e54,
+      0 0 3px 3px #3c3e54;
+
+    .title {
+      h3 {
+        font-weight: 600;
+      }
+    }
+
+    button {
+      cursor: pointer;
+    }
+    
+    .badge {
+      padding: .15rem .25rem;
+      background-color: #3c3e54;
+      border: 1px solid var(--border);
+      border-radius: 3px;
+      line-height: 1;
+      font-size: .6rem;
+      color: #b3b3b3;
+    }
+  }
+}
